@@ -1,0 +1,32 @@
+[project]
+name = "freebox-mcp"
+version = "0.1.0"
+description = "Serveur MCP pour piloter une Freebox via l'API Freebox OS"
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = [
+    "mcp>=2.3,<3",
+    "httpx>=0.27",
+]
+
+[project.scripts]
+freebox-mcp = "freebox_mcp.server:main"
+
+[dependency-groups]
+dev = ["pytest>=8"]
+
+[tool.uv]
+# uv's own Python builds are unsigned and can be blocked by Windows application control:
+# prefer an installed (python.org / distro) interpreter when there is one.
+python-preference = "system"
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/freebox_mcp"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
